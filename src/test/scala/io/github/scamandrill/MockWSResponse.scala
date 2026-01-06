@@ -1,8 +1,8 @@
 package io.github.scamandrill
 
 import java.net.URI
-import akka.stream.scaladsl.Source
-import akka.util.ByteString
+import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.util.ByteString
 import play.api.libs.ws.{StandaloneWSResponse, WSCookie}
 
 case class MockWSResponse(

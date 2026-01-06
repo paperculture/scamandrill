@@ -1,7 +1,6 @@
 package io.github.scamandrill.client
 
-import akka.actor.ActorSystem
-import akka.stream.ActorMaterializer
+import org.apache.pekko.actor.ActorSystem
 import com.typesafe.config.{Config, ConfigFactory}
 import play.api.libs.ws.ahc.{AhcWSClientConfigFactory, StandaloneAhcWSClient}
 import play.api.libs.ws.StandaloneWSClient
@@ -23,8 +22,7 @@ object Scamandrill extends ((StandaloneWSClient, ExecutionContext, () => Future[
     * @return
     */
   def apply(configuration: Config): Scamandrill = {
-    implicit val system = ActorSystem("scamandrill")
-    implicit val mat = ActorMaterializer()
+    implicit val system: ActorSystem = ActorSystem("scamandrill")
     val clientConfig = AhcWSClientConfigFactory.forConfig(configuration.withFallback(ConfigFactory.load()))
     apply(StandaloneAhcWSClient(clientConfig), scala.concurrent.ExecutionContext.global, () => {
       system.terminate().map(_ => ())(scala.concurrent.ExecutionContext.global)
