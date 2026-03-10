@@ -1,14 +1,15 @@
 package io.github.scamandrill
 
-import akka.actor.ActorSystem
-import akka.stream.ActorMaterializer
-import akka.stream.scaladsl.StreamConverters
-import akka.util.ByteString
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.stream.scaladsl.StreamConverters
+import org.apache.pekko.util.ByteString
 import com.typesafe.config.ConfigFactory
 import io.github.scamandrill.client.{MandrillClient, Scamandrill}
 import io.github.scamandrill.utils.SimpleLogger
 import org.scalatest._
 import org.scalatest.concurrent.ScalaFutures
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.time.{Seconds, Span}
 import play.api.Configuration
 import play.api.libs.json.Json
@@ -16,11 +17,10 @@ import play.api.libs.ws.{InMemoryBody, StandaloneWSClient, StandaloneWSRequest, 
 
 import scala.concurrent.{ExecutionContext, Future}
 
-trait MandrillSpec extends FlatSpec with Matchers with SimpleLogger with ScalaFutures with BeforeAndAfterAll {
+trait MandrillSpec extends AnyFlatSpec with Matchers with SimpleLogger with ScalaFutures with BeforeAndAfterAll {
   this: Suite =>
   val scamandrill = Scamandrill()
-  implicit val system = ActorSystem("scamandrill-test")
-  implicit val mat = ActorMaterializer()
+  implicit val system: ActorSystem = ActorSystem("scamandrill-test")
 
   val utcDateTimeParser = MandrillTestUtils.utcDateTimeParser
   val dateParser = MandrillTestUtils.dateParser

@@ -2,8 +2,8 @@ package io.github.scamandrill
 
 import java.net.URI
 
-import akka.stream.scaladsl.Source
-import akka.util.ByteString
+import org.apache.pekko.stream.scaladsl.Source
+import org.apache.pekko.util.ByteString
 import play.api.libs.ws.{BodyWritable, EmptyBody, StandaloneWSClient, StandaloneWSRequest, StandaloneWSResponse, WSAuthScheme, WSBody, WSCookie, WSProxyServer, WSRequestFilter, WSSignatureCalculator}
 
 import scala.concurrent.Future
@@ -90,6 +90,8 @@ case class MockWSRequest(
 
   override def withBody[T](body: T)(implicit writes: BodyWritable[T]): Self =
     this.copy(body = writes.transform(body))
+
+  override def withDisableUrlEncoding(disableUrlEncoding: Boolean): Self = this
 
   override type Response = StandaloneWSResponse
 
